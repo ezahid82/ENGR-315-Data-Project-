@@ -21,6 +21,10 @@ NASA_CSV_URL = (
 ROOT = Path(__file__).resolve().parents[1]
 TABLE_DIR = ROOT / "outputs" / "tables"
 FIGURE_DIR = ROOT / "outputs" / "figures"
+LOCAL_DATA_PATHS = (
+    ROOT / "Data" / "Meteorite_Landings.csv",
+    ROOT / "Meteorite_Landings.csv",
+)
 
 
 def normalize_column_name(name: object) -> str:
@@ -36,8 +40,21 @@ def load_data(input_path: str | None) -> pd.DataFrame:
         print(f"Loading local dataset: {path}")
         return pd.read_csv(path, low_memory=False)
 
+    for path in LOCAL_DATA_PATHS:
+        if path.is_file():
+            print(f"Loading local dataset: {path}")
+            return pd.read_csv(path, low_memory=False)
+
     print(f"Downloading NASA CSV: {NASA_CSV_URL}")
-    response = requests.get(NASA_CSV_URL, timeout=60)
+    try:
+        response = requests.get(NASA_CSV_URL, timeout=60)
+    except requests.RequestException as exc:
+        raise RuntimeError(
+            "Could not download the NASA dataset, and no local CSV was found. "
+            "Place Meteorite_Landings.csv in the Data folder or run with "
+            "--input <path-to-csv>. "
+            f"Network error: {exc}"
+        ) from exc
     response.raise_for_status()
     from io import BytesIO
     return pd.read_csv(BytesIO(response.content), low_memory=False)
@@ -290,7 +307,7 @@ def q3_fell_count_trend(df: pd.DataFrame) -> dict:
                 negative_binomial = smf.glm(
                     formula="fell_count ~ year_centered",
                     data=annual,
-                    family=sm.families.NegativeBinomial(),
+                    family=sm.families.NegativeBinomial(alpha=1.0),
                 ).fit()
                 chosen = negative_binomial
                 fitted = negative_binomial.predict(annual)

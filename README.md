@@ -20,7 +20,7 @@ The goal is to use descriptive statistics, inferential statistical tests, and cl
 - **Key fields:** meteorite name/ID, classification (`recclass`), mass in grams (`mass` or `mass (g)`), discovery status (`fall`), recorded year (`year`), and coordinates (`reclat`, `reclong`).
 - **Access date:** Record the date the team downloads the data when finalizing the report.
 
-The script downloads the CSV from the official NASA URL by default. A local CSV can also be supplied. Column names are normalized to support common versions of the dataset.
+The repository includes a local copy of the dataset (`Meteorite_Landings.csv` in the project root). The script uses that file by default, so running the analysis does not require internet access. It also checks the `Data/` and `data/` folders for `Meteorite_Landings.csv`. If no local copy is found, it attempts to download the CSV from the official NASA URL. A different local CSV can be supplied with `--input`. Column names are normalized to support common versions of the dataset.
 
 ## Research Questions
 
@@ -137,7 +137,7 @@ The dataset contains catalogued meteorite landings and associated attributes. Th
     └── tables/
 ```
 
-The downloaded dataset and generated outputs are not committed by default. The script writes derived tables and plots into `outputs/`.
+The bundled dataset is included in the repository. Additional CSVs placed in `data/` and generated outputs are not committed by default. The script writes derived tables and plots into `outputs/`.
 
 ## How to Run
 
@@ -158,10 +158,10 @@ source .venv/bin/activate
 # 3. Install packages
 python -m pip install -r requirements.txt
 
-# 4. Run using the official NASA CSV URL
+# 4. Run using the bundled local CSV (no download required)
 python src/analyze.py
 
-# Or run using a local dataset file
+# Optionally, use a different local dataset file
 python src/analyze.py --input data/Meteorite_Landings.csv
 ```
 

@@ -1,11 +1,11 @@
 # Data directory
 
-The analysis script downloads the official NASA CSV by default. To use a local copy, place it in this directory and run:
+The analysis script uses the bundled dataset in the project root by default, so an internet connection is not required. If you have a different local copy, place it in this directory as `Meteorite_Landings.csv`; the script will detect it automatically. You can also pass a path explicitly:
 
 ```bash
 python src/analyze.py --input data/Meteorite_Landings.csv
 ```
 
-Official source: https://data.nasa.gov/docs/legacy/meteorite_landings/Meteorite_Landings.csv
+If no local CSV is available, the script attempts to download the dataset. Official source: https://data.nasa.gov/docs/legacy/meteorite_landings/Meteorite_Landings.csv
 
-The raw CSV is ignored by Git to keep the repository lightweight and avoid committing a separate copy of the source dataset. We will record the data downloaded in the final report
+The project-root CSV is the copy included with this repository. Additional raw CSVs placed in this directory are ignored by Git. Record the dataset version and access date in the final report.
