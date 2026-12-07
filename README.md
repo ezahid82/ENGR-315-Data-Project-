@@ -261,7 +261,17 @@ The incidence rate ratio of 1.01206 indicates that the expected recorded count i
 
 ### Conclusions
 
-> **Placeholder for a later phase.** Evidence for each research question, limitations, and what the results do and do not support will be summarized here.
+> ## • Mass by Discovery Status (RQ1): ## 
+Although observed falls (Fell, \(n = 1,075\)) exhibited a higher sample mean mass (\(47,070.72\text{ g}\)) than post-impact discoveries (Found, \(n = 44,491\), mean \(= 12,467.24\text{ g}\))—a raw difference of \(34,603.48\text{ g}\)—Welch’s two-sample t-test found no statistically significant difference between the two groups (\(t(1,107.18) = 1.5702\), \(p = 0.11665 > \alpha = 0.05\)). Consequently, we fail to reject the null hypothesis. Because meteorite masses span several orders of magnitude and exhibit severe positive skewness, sample means are heavily influenced by rare, ultra-massive outliers, which inflates variance and prevents the observed difference from reaching statistical significance.
+
+## • Recorded Year and Mass Association (RQ2): ##
+Across \(n = 45,291\) paired records, Pearson’s correlation indicated a statistically significant but weak negative linear relationship between recorded year and mass (\(r = -0.12087\), \(95\%\text{ CI } [-0.12994, -0.11179]\), \(p = 5.57 \times 10^{-147}\)). However, Spearman’s rank correlation yielded a near-zero, non-significant monotonic association (\(\rho = -0.00097\), \(p = 0.83728\)). This divergence demonstrates that the linear Pearson signal is driven by extreme mass values in earlier historical records rather than a consistent monotonic shift in meteorite mass over time. Furthermore, because the year variable mixes impact dates (Fell) with discovery dates (Found), recorded year does not meaningfully explain variations in catalogued mass.
+
+## • Temporal Trend in Observed Falls (RQ3): ##
+Modeling annual Fell counts across \(1,154\) calendar years (\(860\text{–}2013\)) revealed substantial overdispersion under a standard Poisson model (\(\text{dispersion} = 10.4656\)). Using a Negative Binomial GLM to account for this overdispersion, the year coefficient (\(\beta = 0.011985\), \(p = 2.43 \times 10^{-105}\)) produced an annual incidence-rate ratio (IRR) of \(1.0126\) (\(95\%\text{ CI } [1.01097, 1.01315]\)). This represents a statistically significant increase of roughly \(1.26\%\) per year in recorded observed falls over the catalogued timeline.
+
+## Limitations and Future Work: ##
+Ultimately, these findings characterize patterns in human observation, recovery, and historical documentation rather than the physical flux of extraterrestrial material reaching Earth. The upward trend in recorded Fell counts and the skewed mass distributions heavily reflect global population growth, standardized scientific cataloguing, and modern recovery expeditions (such as systematic searches in Antarctica and hot deserts) rather than changes in astronomical impact rates. Future analyses could separate Fell and Found cohorts when modeling temporal mass trends or incorporate geographic coordinates (reclat, reclong) and meteorite classifications (recclass) to control for regional collection biases..
 
 ## Action Items
 
