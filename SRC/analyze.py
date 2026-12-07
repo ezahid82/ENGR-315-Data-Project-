@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+# importing libraries
 import argparse
 import sys
 from pathlib import Path
@@ -14,10 +15,13 @@ import seaborn as sns
 import requests
 from scipy import stats
 
+#the csv file is available at the following URL.
 NASA_CSV_URL = (
     "https://data.nasa.gov/docs/legacy/meteorite_landings/"
     "Meteorite_Landings.csv"
 )
+
+# checks locations where an existing local CSV file maybe found if the code has already been run and the CSV has been downloaded.
 ROOT = Path(__file__).resolve().parents[1]
 TABLE_DIR = ROOT / "outputs" / "tables"
 FIGURE_DIR = ROOT / "outputs" / "figures"
@@ -31,7 +35,7 @@ def normalize_column_name(name: object) -> str:
     """Normalize common NASA/Socrata column-name variants."""
     return " ".join(str(name).strip().lower().replace("_", " ").split())
 
-
+# loads the data from a local CSV file if provided, or from the default NASA URL if not.
 def load_data(input_path: str | None) -> pd.DataFrame:
     if input_path:
         path = Path(input_path)
@@ -59,7 +63,7 @@ def load_data(input_path: str | None) -> pd.DataFrame:
     from io import BytesIO
     return pd.read_csv(BytesIO(response.content), low_memory=False)
 
-
+# renames columns that may have different names in the dataset to a standard set of names.
 def standardize_columns(df: pd.DataFrame) -> pd.DataFrame:
     original = {normalize_column_name(c): c for c in df.columns}
     aliases = {
@@ -88,7 +92,7 @@ def standardize_columns(df: pd.DataFrame) -> pd.DataFrame:
         )
     return out
 
-
+# cleans the data 
 def prepare_data(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = standardize_columns(raw)
     df["mass"] = pd.to_numeric(df["mass"], errors="coerce")
@@ -117,12 +121,12 @@ def prepare_data(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     })
     return df, quality
 
-
+# saves the data to a CSV file
 def save_table(df: pd.DataFrame, filename: str) -> None:
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(TABLE_DIR / filename, index=False)
 
-
+# saves the figure to a file and shows it
 def save_figure(filename: str) -> None:
     FIGURE_DIR.mkdir(parents=True, exist_ok=True)
     plt.tight_layout()
@@ -130,7 +134,8 @@ def save_figure(filename: str) -> None:
     plt.show()
     plt.close()
 
-
+# performs the analysis for question 1: 
+# does meteorite mass differs between fell and found records?
 def q1_mass_by_fall(df: pd.DataFrame) -> dict:
     subset = df.loc[
         df["fall"].isin(["Fell", "Found"])
@@ -149,16 +154,17 @@ def q1_mass_by_fall(df: pd.DataFrame) -> dict:
         q1, q3 = np.percentile(values, [25, 75])
         rows.append({
             "fall_status": label,
-            "n": len(values),
+            "n": len(values), # number of meteorites
             "mean_mass_g": np.mean(values),
             "median_mass_g": np.median(values),
             "std_mass_g": np.std(values, ddof=1) if len(values) > 1 else np.nan,
-            "q1_mass_g": q1,
-            "q3_mass_g": q3,
+            "q1_mass_g": q1, # 25th percentile
+            "q3_mass_g": q3, # 75th percentile
             "iqr_mass_g": q3 - q1,
         })
     save_table(pd.DataFrame(rows), "rq1_group_summary.csv")
 
+# performs Welch's t-test 
     fell, found = groups["Fell"], groups["Found"]
     test = stats.ttest_ind(fell, found, equal_var=False, nan_policy="omit")
     mean_diff = float(np.mean(fell) - np.mean(found))
@@ -170,10 +176,11 @@ def q1_mass_by_fall(df: pd.DataFrame) -> dict:
     denom = ((v1 / n1) ** 2 / (n1 - 1) if n1 > 1 else np.inf) + (
         (v2 / n2) ** 2 / (n2 - 1) if n2 > 1 else np.inf
     )
-    dof = (v1 / n1 + v2 / n2) ** 2 / denom if denom > 0 else np.nan
-    crit = stats.t.ppf(0.975, dof) if np.isfinite(dof) else np.nan
-    ci_low, ci_high = mean_diff - crit * se, mean_diff + crit * se
+    dof = (v1 / n1 + v2 / n2) ** 2 / denom if denom > 0 else np.nan # degrees of freedom
+    crit = stats.t.ppf(0.975, dof) if np.isfinite(dof) else np.nan # critical t-value for 95% 2-sided CI
+    ci_low, ci_high = mean_diff - crit * se, mean_diff + crit * se # 95% confidence interval for mean difference
 
+# saves the results of the analysis to a CSV file
     result = {
         "question": "RQ1: mass differs by fall status",
         "n_fell": n1,
@@ -191,6 +198,8 @@ def q1_mass_by_fall(df: pd.DataFrame) -> dict:
     }
     save_table(pd.DataFrame([result]), "rq1_welch_t_test.csv")
 
+# creates a boxplot and an empirical cumulative distribution function (ECDF) plot 
+# to visualize the mass distribution by fall status.
     sns.set_theme(style="whitegrid")
     plt.figure(figsize=(9, 5.5))
     sns.boxplot(data=subset, x="fall", y="mass", order=["Fell", "Found"])
@@ -200,6 +209,7 @@ def q1_mass_by_fall(df: pd.DataFrame) -> dict:
     plt.title("Meteorite mass by recorded fall status")
     save_figure("rq1_mass_by_fall_status.png")
 
+# empirical cumulative distribution function (ECDF) plot
     plt.figure(figsize=(9, 5.5))
     for label in ["Fell", "Found"]:
         vals = groups[label]
@@ -212,7 +222,8 @@ def q1_mass_by_fall(df: pd.DataFrame) -> dict:
     save_figure("rq1_mass_ecdf.png")
     return result
 
-
+# performs the analysis for question 2: 
+# is there an association between recorded year and mass?
 def q2_year_mass(df: pd.DataFrame) -> dict:
     subset = df.loc[
         df["year"].notna() & df["mass"].notna() & (df["mass"] > 0),
@@ -222,18 +233,20 @@ def q2_year_mass(df: pd.DataFrame) -> dict:
     if len(subset) < 3 or subset["year"].nunique() < 2 or subset["mass"].nunique() < 2:
         raise ValueError("RQ2 needs at least 3 paired observations and variation in both variables.")
 
+# calculates Pearson and Spearman correlation coefficients
     pearson = stats.pearsonr(subset["year"], subset["mass"])
     spearman = stats.spearmanr(subset["year"], subset["mass"], nan_policy="omit")
     r = float(pearson.statistic)
     n = len(subset)
     # Fisher z interval approximation; only defined for |r| < 1 and n > 3.
     if n > 3 and abs(r) < 1:
-        z = np.arctanh(r)
+        z = np.arctanh(r) # Fisher confidence interval transformation
         se_z = 1 / np.sqrt(n - 3)
         ci_low, ci_high = np.tanh([z - 1.96 * se_z, z + 1.96 * se_z])
     else:
         ci_low, ci_high = np.nan, np.nan
 
+# saves the results of the correlation analysis to a CSV file
     result = {
         "question": "RQ2: recorded year associated with mass",
         "n": n,
@@ -248,6 +261,7 @@ def q2_year_mass(df: pd.DataFrame) -> dict:
     }
     save_table(pd.DataFrame([result]), "rq2_correlations.csv")
 
+# creates a scatter plot of year vs mass, with a logarithmic scale for mass
     sns.set_theme(style="whitegrid")
     plt.figure(figsize=(10, 6))
     sns.scatterplot(data=subset, x="year", y="mass", s=22, alpha=0.45, edgecolor=None)
@@ -266,7 +280,8 @@ def q2_year_mass(df: pd.DataFrame) -> dict:
     save_table(binned, "rq2_mass_by_decade_descriptive.csv")
     return result
 
-
+# performs the analysis for question 3: 
+# is there a trend in the number of meteorites classified as Fell?
 def q3_fell_count_trend(df: pd.DataFrame) -> dict:
     subset = df.loc[
         (df["fall"] == "Fell") & df["year"].notna(),
