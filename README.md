@@ -20,7 +20,7 @@ The goal is to use descriptive statistics, inferential statistical tests, and cl
 - **Key fields:** meteorite name/ID, classification (`recclass`), mass in grams (`mass` or `mass (g)`), discovery status (`fall`), recorded year (`year`), and coordinates (`reclat`, `reclong`).
 - **Access date:** Record the date the team downloads the data when finalizing the report.
 
-The repository includes a local copy of the dataset (`Meteorite_Landings.csv` in the project root). The script uses that file by default, so running the analysis does not require internet access. It also checks the `Data/` and `data/` folders for `Meteorite_Landings.csv`. If no local copy is found, it attempts to download the CSV from the official NASA URL. A different local CSV can be supplied with `--input`. Column names are normalized to support common versions of the dataset.
+The repository includes a local copy of the dataset (`Meteorite_Landings.csv` in the project root). The script uses that file by default, so running the analysis does not require internet access. It also checks the `Data/` folder for `Meteorite_Landings.csv`. If no local copy is found, it attempts to download the CSV from the official NASA URL. A different local CSV can be supplied with `--input`. Column names are normalized to support common versions of the dataset.
 
 ## Research Questions
 
