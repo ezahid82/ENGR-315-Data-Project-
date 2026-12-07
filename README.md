@@ -261,7 +261,7 @@ The incidence rate ratio of 1.01206 indicates that the expected recorded count i
 
 ### Conclusions
 
-> ## • Mass by Discovery Status (RQ1): ## 
+## • Mass by Discovery Status (RQ1): ## 
 Although observed falls (Fell, \(n = 1,075\)) exhibited a higher sample mean mass (\(47,070.72\text{ g}\)) than post-impact discoveries (Found, \(n = 44,491\), mean \(= 12,467.24\text{ g}\))—a raw difference of \(34,603.48\text{ g}\)—Welch’s two-sample t-test found no statistically significant difference between the two groups (\(t(1,107.18) = 1.5702\), \(p = 0.11665 > \alpha = 0.05\)). Consequently, we fail to reject the null hypothesis. Because meteorite masses span several orders of magnitude and exhibit severe positive skewness, sample means are heavily influenced by rare, ultra-massive outliers, which inflates variance and prevents the observed difference from reaching statistical significance.
 
 ## • Recorded Year and Mass Association (RQ2): ##
