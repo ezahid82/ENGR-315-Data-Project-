@@ -273,6 +273,36 @@ Modeling annual `Fell` counts across 1,154 calendar years (860–2013) revealed 
 ### Limitations and Future Work
 Ultimately, these findings characterize patterns in human observation, recovery, and historical documentation rather than the physical flux of extraterrestrial material reaching Earth. The upward trend in recorded `Fell` counts and the skewed mass distributions heavily reflect global population growth, standardized scientific cataloguing, and modern recovery expeditions (such as systematic searches in Antarctica and hot deserts) rather than changes in astronomical impact rates. Future analyses could separate `Fell` and `Found` cohorts when modeling temporal mass trends or incorporate geographic coordinates (`reclat`, `reclong`) and meteorite classifications (`recclass`) to control for regional collection biases.
 
+## Individual Reflections
+
+### Devon Tremeau
+
+#### Process & Results
+Working through the NASA Meteorite Landings project from setting initial questions in Phase 0 to running the final statistical code in Python (pandas, scipy.stats, statsmodels) was helpful because each stage forced us to check our assumptions. Early on, it was easy to view the dataset as a complete physical record of meteorite impacts, rather than a catalog shaped by human observation and recovery efforts. Creating a shared data pipeline, which involved standardizing columns, handling mass and year values without dropping valid extreme outliers, and keeping track of exact row counts per question, made our final findings easier to verify.
+
+Several results surprised me along the way:
+
+##### Large mean differences without statistical significance (RQ1): 
+Although observed Fell meteorites had a higher sample mean mass (47,070.72g, n=1,075) than Found meteorites (12,467.24g, n=44,491), Welch's two-sample t-test resulted in t=1.5702 and p=0.11665 (=0.05). Extreme mass outliers and high variance increased the standard error, making a difference of roughly 34.6kg in means statistically non-significant. This showed that group differences should not be judged by simple averages alone.
+
+##### Parametric vs. non-parametric disagreement (RQ2): 
+Across n=45,291 records, Pearson correlation showed a weak negative linear trend (r=-0.12087, p=5.5710-147), while Spearman rank correlation was essentially zero (=-0.00097, p=0.83728). That gap showed that the apparent negative trend was pulled by historical high-mass outliers rather than a consistent monotonic shift in meteorite mass over time.
+
+##### Overdispersion in count data (RQ3): 
+Modeling annual Fell counts across 1,154 years (860–2013) required switching from a standard Poisson GLM to a Negative Binomial GLM because the Poisson-Pearson dispersion statistic was 10.4656. The resulting annual Incidence Rate Ratio (IRR=1.0126, ~1.26% annual increase, p=2.4310-105) reinforced that statistical significance in historical records reflects growing human observation and cataloging rather than a physical change in meteor impacts.
+
+If I did this project again, I would separate Fell and Found records earlier in RQ2. The "year" variable refers to the observed impact year for Fell meteorites, but it refers to the discovery year for Found meteorites. I would also include geographic coordinates (reclat, reclong) or recclass categories to account for regional search biases, such as concentrated searches in Antarctica.
+
+#### Growth Throughout the Project
+
+Comparing my work from the start of the semester to now, my ability to select and explain statistical methods has improved. At the beginning of the course, I tended to run a single default test and accept a small p-value as the complete result. Now, I examine skewness, check whether assumptions like independence hold, check parametric tests alongside non-parametric alternatives, and consider whether statistical significance reflects a meaningful physical difference.
+My work habits also improved over the semester. Rather than doing ad-hoc calculations right before a deadline, structuring a reproducible workflow with clear data-validation checks, consistent outputs, and division of responsibilities across the team made debugging and presentation prep much smoother.
+
+#### Instructor Feedback
+One addition that could help is an intermediate check focused on initial data exploration (such as checking skewness, outliers, and overdispersion) before teams finalize their statistical models.
+
+
+
 ## Action Items
 
 - [x] Create the GitHub repository and push these files.\n- [ ] Confirm or adjust task ownership in `docs/team_work_split.md`.
