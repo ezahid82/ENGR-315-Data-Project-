@@ -2,7 +2,7 @@
 
 **Team:** The Meteorites  
 **Contributors:** Ethan Mallon, Ezhar Zahid, Devon Tremeau  
-**Course:** ENGR 315 — Data Project
+**Course:** ENGR 315 - Data Project
 
 ## Objective and Motivation
 
