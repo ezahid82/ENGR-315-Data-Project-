@@ -298,6 +298,16 @@ If I did this project again, I would separate Fell and Found records earlier in 
 Comparing my work from the start of the semester to now, my ability to select and explain statistical methods has improved. At the beginning of the course, I tended to run a single default test and accept a small p-value as the complete result. Now, I examine skewness, check whether assumptions like independence hold, check parametric tests alongside non-parametric alternatives, and consider whether statistical significance reflects a meaningful physical difference.
 My work habits also improved over the semester. Rather than doing ad-hoc calculations right before a deadline, structuring a reproducible workflow with clear data-validation checks, consistent outputs, and division of responsibilities across the team made debugging and presentation prep much smoother.
 
+### Ethan Mallon
+
+### How do you feel about the process? What surprised you along the way? What did you learn about the questions asked, the data, and this approach to answering those questions? If you had to do it again, what would you do differently?
+I feel this process was an appropriate test of skills that produced some interesting results. Honestly, the most surprising thing was the realization that, based on the results of the varying tests, most of our questions showed a complete lack of correlation or causation between most of the data to the point it could be argued if they were even worth asking. Of course, that is a judgement made in hindsight as they did appear pertinent at the outset of the project. The only question (Q3) whose test resulted in a display of correlation could be explained by the fact that we've gotten better at finding meteorites over the years. If we were to repeat the project I would aim to do different, more relevant, and more interesting questions with a higher likelihood of producing results that show some 
+
+
+### You have come a long way since the start of this assignment, and even more, since the start of the course. Reflect on your growth so far. How does this make you feel? Do you feel better about your skills? How about your study/work habits? Have they improved (or not) over the semester? What feedback do you have for the instructors on this assignment and the lectures/labs/assignments we provided to prepare you for this?
+
+
+
 #### Instructor Feedback
 One addition that could help is an intermediate check focused on initial data exploration (such as checking skewness, outliers, and overdispersion) before teams finalize their statistical models.
 
