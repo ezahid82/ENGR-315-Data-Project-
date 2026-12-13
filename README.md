@@ -341,11 +341,3 @@ I feel satisfied. I still do not believe myself to be particularly skilled in py
 5. statsmodels documentation, generalized linear models and count models. https://www.statsmodels.org/stable/glm.html
 6. Matplotlib documentation. https://matplotlib.org/stable/
 7. Seaborn documentation. https://seaborn.pydata.org/
-
-## Team Contributions
-
-Update this section to reflect the work actually completed by each teammate; do not claim work that has not occurred.
-
-- **Ethan Mallon:** [Add assigned tasks and completed contributions]
-- **Ezhar Zahid:** [Add assigned tasks and completed contributions]
-- **Devon Tremeau:** [Add assigned tasks and completed contributions]
