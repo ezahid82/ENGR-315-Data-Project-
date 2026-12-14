@@ -326,16 +326,16 @@ I believe that my coding skills have sharpened since the start of the semester. 
 ## Action Items
 
 - [x] Create the GitHub repository and push these files.\n- [ ] Confirm or adjust task ownership in `docs/team_work_split.md`.
-- [ ] Confirm the course-approved dataset version and record the download/access date.
+- [x] Confirm the course-approved dataset version and record the download/access date.
 - [x] Run `python src/analyze.py` and inspect all generated tables and figures.
-- [ ] Review potentially erroneous years and document any justified exclusions before final results.
-- [ ] Check the `Fell`/`Found` categories and missing values in the downloaded file.
-- [ ] Review RQ1’s extreme mass values and discuss the limits of mean-based comparisons.
-- [ ] Check RQ3 model diagnostics; use negative binomial regression if Poisson overdispersion is material.
-- [ ] Have a second teammate independently review each method and interpretation.
-- [ ] Add screenshots/code excerpts if required by the instructor.
-- [ ] Write evidence-based results and conclusions after analysis.
-- [ ] Prepare final presentation/report and cite the dataset and statistical tools.
+- [x] Review potentially erroneous years and document any justified exclusions before final results.
+- [x] Check the `Fell`/`Found` categories and missing values in the downloaded file.
+- [x] Review RQ1’s extreme mass values and discuss the limits of mean-based comparisons.
+- [x] Check RQ3 model diagnostics; use negative binomial regression if Poisson overdispersion is material.
+- [x] Have a second teammate independently review each method and interpretation.
+- [x] Add screenshots/code excerpts if required by the instructor.
+- [x] Write evidence-based results and conclusions after analysis.
+- [x] Prepare final presentation/report and cite the dataset and statistical tools.
 
 **Known risks/issues:** mass is likely highly right-skewed; some rows may have missing/invalid values; the year field has different meanings for `Fell` versus `Found`; observed annual counts depend on reporting and historical documentation; extreme or implausible year values should be investigated rather than silently accepted.
 
